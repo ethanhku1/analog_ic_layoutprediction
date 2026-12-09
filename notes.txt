@@ -1,0 +1,18 @@
+notes:
+
+To establish whether to do least squares, ridge, or LASSO:
+- least squares is good for fit that data as closely as possible
+- ridge if most coefficients should make a difference, and there are a lot of them
+- LASSO if you predict only some coefficients should matter, so the rest can go to 0
+
+i predict that more coefficients should have an effect because all coefficients, such as
+interconnect sizes and device size will have a big difference in analog
+
+SPICE netlist for the device values
+GDS for the geometry of the entire layout
+PEX scores, what we want to predict in the future
+
+total 14870 for miller
+training 70% = 10,409
+validation 15% = 2230
+test 15% = 2231

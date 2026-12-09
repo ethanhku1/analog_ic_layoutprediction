@@ -25,69 +25,53 @@
 
 \section*{Problem Statement}
 
-Analog circuits can behave differently after layout because wires add resistance
-and capacitance. These effects change the circuit's response to different signal
-frequencies. Simulating every possible layout is time-consuming. We will test
-whether machine learning can predict these changes and help choose promising
-layouts. This is challenging because device placement, connections, and electrical
+Wires will add resistance and capacitance to an analog circuit layout depending on where they are placed. These effects change the circuit's response to different inputs given to the circuit. There are simulation softwares used to characterize those responses, but they are time-consuming. We will test
+whether ML can predict these changes and help choose promising
+layout configurations, based on device parameters in a given dataset and their corresponding layouts. This is challenging because device placement, connections, and electrical
 behavior affect one another~\cite{osiris}.
 
 \section*{Methods}
 
-Ridge regression will provide a linear baseline with regularization to reduce
-overfitting. Kernel ridge regression with an RBF kernel will use similarity
-between examples to fit nonlinear patterns. A small neural network will learn
-interactions between features. These approaches build on regression, kernels,
-and neural networks covered in class.
+We will start with ridge regression to provide a linear baseline, and include regularization to reduce overfitting. We will then compare it
+with an RBF kernel ridge regression and a small neural network to fit and train. These approaches use regression, kernels,
+and neural networks from class lectures.
 
-We will predict each of OSIRIS's three parasitic extraction (PEX) scores, which
-summarize differences between simulated responses before and after layout.
-We will first use device information, including transistor finger counts
-(the number of parallel sections in a transistor). We will then add device
-positions, distances, and symmetry measurements to test whether geometry
-improves predictions.
+We will predict each of OSIRIS's three parasitic extraction (PEX) scores. PEX scores represent the effect of parasitics (resistance and capacitances mentioned earlier) on the circuit.
+We will first use device information, like how many fingers per transistor. We will then add device
+positions and other geometric measurements to test whether geometry
+improves the model's predictions.
 
 \section*{Related Work}
 
-OSIRIS supplies labeled layout variants and a layout-optimization
-baseline~\cite{osiris}. ALIGN studies automatic layout generation from circuit
-descriptions~\cite{align}. Dhar et al.\ use SVMs and neural networks to check
-electrical constraints during layout design~\cite{dhar}. We will use existing
-layouts to compare prediction methods and measure how well their scores help
-select a layout.
+OSIRIS has the labeled layout variants and gives layout-optimization
+baseline~\cite{osiris}. ALIGN shows automatic layout generation from circuit
+netlists ~\cite{align}. Dhar et al.\ use SVMs and neural networks to check
+electrical constraints during layout design~\cite{dhar}. We will use layouts from OSIRIS to compare prediction methods and measure how well their scores select a layout.
 
 \section*{Plan of Experiments}
 
-The free OSIRIS repository on Hugging Face contains about 89,000 simulated layout
-variants across five circuit types, including connection files (netlists), layout
-geometry (GDS), and simulation results before and after layout~\cite{dataset}.
-These paired results let us measure the effect of layout. We will use the
-repository's loading example and released code to check data definitions, then
-write our own scripts using Python, scikit-learn, PyTorch, and gdstk.
-We will train separate models for each circuit type, starting with the Miller
-operational transconductance amplifier (OTA).
+The free OSIRIS repository on Hugging Face contains 89.1k simulated layout
+variants across five circuit types, including netlists, GDS's, and simulation results before and after layout (the PEX scores) ~\cite{dataset}. We will write our own scripts using Python, scikit-learn, PyTorch, and gdstk, based on the descriptions given in the Hugging Face repository.
+We will train separate models for each of the circuit types, starting with the Miller operational transconductance amplifier (OTA).
 
-We will use 70\% training, 15\% validation, and 15\% test data. Within each circuit
-type, all layouts with the same transistor finger counts will stay in one set,
-so related layouts cannot appear in both training and testing.
-Scaling will use training data, and model settings will be chosen using
-validation data. We will compare models with and without geometry against a
-predictor that always returns the training mean. We will report mean absolute
-error (MAE) and root mean square error (RMSE) for each score and circuit type.
+We will use a 70\% training, 15\% validation, and 15\% test data split, but can change depending on the performance. We will increase the model scaling using training data, and its settings will be chosen using
+validation data. Within each circuit
+type, all layouts with the same transistor finger amounts will stay in one set,
+so related layouts won't be in both training and testing. For models that have/don't have geometry, we will compare against a
+predictor that always returns the training mean, and also report mean absolute
+error and root mean square error for each score and circuit type for everything.
 For each test configuration, we will select the layout with the lowest predicted
-score and measure the gap between its actual score and the best available score.
+score and measure how much between its actual score and the best available score.
 
 \section*{Project Plan}
 
-Ethan and Raghav will both prepare the data and extract layout features. We will implement
-and train the models together as well. Both will review results and write the report.
-Our milestones are to (1) verify labels and data splits and obtain a ridge
-baseline, (2) add geometry features and train the other models,
-(3) compare prediction errors and layout selection, and (4) analyze errors and
-finish the report.
-Matching layout shapes to circuit devices may be difficult. If necessary, we
-will focus on one OTA type and use simple component positions and distances.
-If kernel training exceeds available memory, we will compare all models on
+We will both prepare the data and extract layout features to implement/train the models, and then analyze the results and write the report together as well.
+Our milestones are to (1) get a ridge
+baseline using the OSIRIS dataset data, (2) add the geometries from the repository and train the models,
+(3) compare prediction errors and layout choices, and (4) finally, write the report.
+Matching layout shapes to circuit devices could be hard, so if we need to, we
+will just use one circuit type and use easy component positions and distances to fix this.
+If kernel training exceeds available memory, we can compare all models on
 the same smaller training set, then expand ridge and neural-network training
 to the full training set.
 
