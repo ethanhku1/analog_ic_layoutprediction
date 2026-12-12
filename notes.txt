@@ -16,3 +16,6 @@ total 14870 for miller
 training 70% = 10,409
 validation 15% = 2230
 test 15% = 2231
+
+in the dataset, it's not perfectly split to these rows, so i moved the row by around 10 rows
+to use circuits that have different device parameters
