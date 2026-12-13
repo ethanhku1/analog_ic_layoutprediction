@@ -51,4 +51,9 @@ to do so. This makes it possible that a model gave terrible predictions, but cho
 
 OTA LPF only has 6 unique device configs, generalization is probs not high for that family
 
-trying diff splits is also a potential area for improvement
+trying more circuit types and families, as well as different data splits (like 50/25/25) are potential areas of improvement
+
+because the different splits see a lot of variation, cross-validation would be another area of improvement. right now though, selection bias would be introduced if we re-deal the split based on the results(?)
+
+it seems that pex3 is always the score that is improved the most throughout different models and ways that i try to improve the performance
+- higher frequency is affected by small-signal more, which are parasitic caps and layout-dependent (impedance = 1/jC) source: https://thalia-da.com/why-high-frequency-design-makes-analog-ic-migration-so-challenging/
