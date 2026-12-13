@@ -21,3 +21,9 @@ in the dataset, it's not perfectly split to these rows, so i moved the row by ar
 to use circuits that have different device parameters
 
 difference between pex 1, 2, and 3 is they are at different frequencies?
+
+mae is the linear version of mse
+- mse squares, so outlier error is amplified
+- mae assumes outliers don't dominate the score
+rmse just puts the mse (which squared the original) back into original units
+- a large difference between mae and mse/rmse means outliers make a large impact

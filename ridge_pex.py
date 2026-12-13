@@ -86,9 +86,14 @@ theta2 = ridge(A_train, y_train, min_lamb)
 A_test = np.hstack([np.ones((X_test.shape[0], 1)), X_test])
 mse = (1/len(y_test)) * ((np.linalg.norm(y_test - (A_test @ theta2), ord=2)) * (np.linalg.norm(y_test- (A_test @ theta2), ord=2)))
 print("mse = ", mse)
+print ("rmse = ", np.sqrt(mse))
+print ("mae = ", np.mean(np.abs(y_test-(A_test @ theta2))))
 
-baseline = np.mean((y_test-np.mean(y_train)) ** 2)
-print ("baseline = ", baseline)
+baseline_mse = np.mean((y_test-np.mean(y_train)) ** 2)
+print ("baseline_mse = ", baseline_mse)
+print ("baseline_rmse = ", np.sqrt(baseline_mse))
+# print ("baseline_mae = ", np.mean(np.abs(y_test-(A_test @ theta2))))
+print ("baseline_mae = ", np.mean(np.abs(y_test - np.mean(y_train))))
 
 
 
@@ -110,10 +115,14 @@ theta2 = ridge(A_train, y2_train, min_lamb)
 
 A_test = np.hstack([np.ones((X_test.shape[0], 1)), X_test])
 mse = (1/len(y2_test)) * ((np.linalg.norm(y2_test - (A_test @ theta2), ord=2)) * (np.linalg.norm(y2_test- (A_test @ theta2), ord=2)))
-print("mse = ", mse)
+print("mse2 = ", mse)
+print("rmse2 = ", np.sqrt(mse))
+print ("mae2 = ", np.mean(np.abs(y2_test-(A_test @ theta2))))
 
-baseline = np.mean((y2_test-np.mean(y2_train)) ** 2)
-print ("baseline = ", baseline)
+baseline_mse = np.mean((y2_test-np.mean(y2_train)) ** 2)
+print ("baseline_mse2 = ", baseline_mse)
+print ("baseline_rmse2 = ", np.sqrt(baseline_mse))
+print ("baseline_mae2 = ", np.mean(np.abs(y2_test - np.mean(y2_train))))
 
 
 #reset
@@ -134,7 +143,11 @@ theta2 = ridge(A_train, y3_train, min_lamb)
 
 A_test = np.hstack([np.ones((X_test.shape[0], 1)), X_test])
 mse = (1/len(y3_test)) * ((np.linalg.norm(y3_test - (A_test @ theta2), ord=2)) * (np.linalg.norm(y3_test- (A_test @ theta2), ord=2)))
-print("mse = ", mse)
+print("mse3 = ", mse)
+print ("rmse3 = ", np.sqrt(mse))
+print ("mae3 = ", np.mean(np.abs(y3_test-(A_test @ theta2))))
 
-baseline = np.mean((y3_test-np.mean(y3_train)) ** 2)
-print ("baseline = ", baseline)
+baseline_mse = np.mean((y3_test-np.mean(y3_train)) ** 2)
+print ("baseline_mse = ", baseline_mse)
+print ("baseline_rmse = ", np.sqrt(baseline_mse))
+print ("baseline_mae = ", np.mean(np.abs(y3_test - np.mean(y3_train))))
