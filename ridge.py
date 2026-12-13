@@ -5,6 +5,7 @@ from sklearn.datasets import fetch_openml
 
 raw = pd.read_csv("miller_ota_features.csv")
 X = raw.filter(regex="^device_").to_numpy(dtype=float)
+# X = raw.filter(regex="^device_|geom_").to_numpy(dtype=float)
 y = raw["pex_1"].to_numpy(dtype=float)
 y_2 = raw["pex_2"].to_numpy(dtype=float)
 y_3 = raw["pex_3"].to_numpy(dtype=float)
@@ -14,12 +15,12 @@ y_3 = raw["pex_3"].to_numpy(dtype=float)
 # split into training
 X_train = X[:12648]
 y_train = y[:12648]
-y2_train = y_train
-y3_train = y_train
+# y2_train = y_train
+# y3_train = y_train
 X_test = X[12648:]
 y_test = y[12648:]
-y2_test = y_test
-y3_test = y_test
+# y2_test = y_test
+# y3_test = y_test
 
 fitting_value = 10418
 x_fit = X_train[0:fitting_value]

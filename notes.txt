@@ -19,3 +19,5 @@ test 15% = 2231
 
 in the dataset, it's not perfectly split to these rows, so i moved the row by around 10 rows
 to use circuits that have different device parameters
+
+difference between pex 1, 2, and 3 is they are at different frequencies?
