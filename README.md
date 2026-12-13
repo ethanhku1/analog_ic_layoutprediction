@@ -48,3 +48,7 @@ we used manual math instead of pytorch for the neural network in the end because
 selection.py was added for the purpose of not just predicting the pex score, but also
 seeing if the best actual layout was chosen, using selection regret as a statistical measure
 to do so. This makes it possible that a model gave terrible predictions, but chose great layouts
+
+OTA LPF only has 6 unique device configs, generalization is probs not high for that family
+
+trying diff splits is also a potential area for improvement
