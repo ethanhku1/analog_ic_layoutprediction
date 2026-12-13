@@ -44,3 +44,7 @@ overall, in every model adding the geometry features actually makes the error la
 
 we used manual math instead of pytorch for the neural network in the end because we had already done so for hw4
 - the CNN we built for hw4 using pytorch was meant for an image, not our tabular data
+
+selection.py was added for the purpose of not just predicting the pex score, but also
+seeing if the best actual layout was chosen, using selection regret as a statistical measure
+to do so. This makes it possible that a model gave terrible predictions, but chose great layouts
