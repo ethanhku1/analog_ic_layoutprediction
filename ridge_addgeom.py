@@ -2,6 +2,8 @@ import numpy as np
 import pandas as pd
 from sklearn import preprocessing
 from sklearn.datasets import fetch_openml
+from selection import regret
+from selection import mean
 
 raw = pd.read_csv("miller_ota_features.csv")
 # X = raw.filter(regex="^device_").to_numpy(dtype=float)
@@ -95,6 +97,8 @@ print ("baseline_rmse = ", np.sqrt(baseline_mse))
 # print ("baseline_mae = ", np.mean(np.abs(y_test-(A_test @ theta2))))
 print ("baseline_mae = ", np.mean(np.abs(y_test - np.mean(y_train))))
 
+print ("regret = ", mean(raw, y_test, A_test @ theta2))
+
 
 
 #reset
@@ -124,6 +128,8 @@ print ("baseline_mse2 = ", baseline_mse)
 print ("baseline_rmse2 = ", np.sqrt(baseline_mse))
 print ("baseline_mae2 = ", np.mean(np.abs(y2_test - np.mean(y2_train))))
 
+print ("regret2 = ", mean(raw, y2_test, A_test @ theta2))
+
 
 #reset
 min_lamb = 0
@@ -151,3 +157,5 @@ baseline_mse = np.mean((y3_test-np.mean(y3_train)) ** 2)
 print ("baseline_mse = ", baseline_mse)
 print ("baseline_rmse = ", np.sqrt(baseline_mse))
 print ("baseline_mae = ", np.mean(np.abs(y3_test - np.mean(y3_train))))
+
+print ("regret3 = ", mean(raw, y3_test, A_test @ theta2))

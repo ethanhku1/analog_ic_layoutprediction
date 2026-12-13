@@ -2,6 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
+from selection import regret
+from selection import mean
 
 
 def relu(t):
@@ -209,6 +211,9 @@ def main():
     print ('mse = ', mse)
     print ('rmse = ', rmse)
     print ('mae = ', mae)
+    print ("regret = ", mean(raw, y_test[:, 0], prediction[:, 0]))
+    print ("regret2 = ", mean(raw, y_test[:, 1], prediction[:, 1]))
+    print ("regret3 = ", mean(raw, y_test[:, 2], prediction[:, 2]))
 
 
     # try:

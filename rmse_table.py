@@ -1,4 +1,4 @@
-"""Print live test RMSEs. Use --refresh to rerun even unchanged experiments."""
+"""Print test RMSE, MAE and mean layout regret. Use --refresh to rerun unchanged experiments."""
 
 import argparse
 from contextlib import ExitStack, chdir, redirect_stdout
@@ -35,7 +35,7 @@ def digest(path):
 
 
 def shared_rbf_fit(original_fit, targets):
-    """Solve identical kernel systems once for all three PEX columns."""
+    """Share validation grid fits across PEX columns, keeping final fits independent."""
     import numpy as np
 
     datasets = {}
@@ -52,6 +52,10 @@ def shared_rbf_fit(original_fit, targets):
             return original_fit(model, X, y)
 
         data_key = (X.shape, X.dtype, hashlib.sha256(X.tobytes()).digest())
+        # rbf.py uses the first matrix for tuning and a larger one for the final
+        # fit. Keep the original final solver since rounding can break layout ties.
+        if datasets and data_key not in datasets:
+            return original_fit(model, X, y)
         if data_key not in datasets:
             # Identical device rows contribute their mean target with their
             # multiplicity as weight. This avoids a huge repeated kernel.
@@ -112,7 +116,7 @@ def run_experiment(filename, geometry):
             raise ValueError(f"{filename} did not select device columns with DataFrame.filter")
 
     def scores(label):
-        # Ridge and RBF print three scalars. The network prints one vector.
+        # Accept three scalar lines or one vector, in PEX column order.
         pattern = rf"^\s*{label}\d*\s*=\s*(\[[^\]]+\]|[^\n]+)"
         matches = re.findall(pattern, output.getvalue(), flags=re.MULTILINE | re.IGNORECASE)
         values = [float(v) for match in matches for v in match.strip("[] ").replace(",", " ").split()]
@@ -120,9 +124,11 @@ def run_experiment(filename, geometry):
             raise ValueError(f"Expected three finite {label} scores from {filename}, got {values}")
         return values
 
-    result = {"rmse": scores("rmse")}
+    result = {"rmse": scores("rmse"), "mae": scores("mae"), "regret": scores("regret")}
     if filename == "ridge_pex.py":
-        result["baseline"] = scores("baseline_rmse")
+        result["baseline_rmse"] = scores("baseline_rmse")
+        result["baseline_mae"] = scores("baseline_mae")
+        result["baseline_regret"] = scores("baseline_reg")
     return result
 
 
@@ -132,8 +138,11 @@ def collect_results(refresh):
     cache = Path(tempfile.gettempdir()) / "miller-ota-rmse" / hashlib.sha256(str(ROOT).encode()).hexdigest()
     cache.mkdir(parents=True, exist_ok=True, mode=0o700)
     packages = [version(p) for p in ("numpy", "pandas", "scipy", "scikit-learn")]
-    common = (digest(Path(__file__)), digest(CSV), sys.version, sys.executable, packages)
-    rows = []
+    common = (digest(Path(__file__)), digest(CSV), digest(ROOT / "selection.py"),
+              sys.version, sys.executable, packages)
+    rmse_rows = []
+    mae_rows = []
+    regret_rows = []
     for name, filename, geometry in EXPERIMENTS:
         key = [*common, digest(ROOT / filename), geometry]
         path = cache / f"{filename}-{geometry}.json"
@@ -147,22 +156,28 @@ def collect_results(refresh):
             with tempfile.NamedTemporaryFile("w", dir=cache, delete=False) as f:
                 json.dump(saved, f, allow_nan=False)
             os.replace(f.name, path)
-        if "baseline" in saved:
-            rows.append(("Mean baseline", *saved["baseline"]))
-        rows.append((name, *saved["rmse"]))
-    return rows
+        if "baseline_rmse" in saved:
+            rmse_rows.append(("Mean baseline", *saved["baseline_rmse"]))
+            mae_rows.append(("Mean baseline", *saved["baseline_mae"]))
+            regret_rows.append(("Mean baseline", *saved["baseline_regret"]))
+        rmse_rows.append((name, *saved["rmse"]))
+        mae_rows.append((name, *saved["mae"]))
+        regret_rows.append((name, *saved["regret"]))
+    return rmse_rows, mae_rows, regret_rows
 
 
-def print_table(rows):
+def print_table(rows, decimals=5):
     width = max(len(model) for model, *_ in rows)
     best = [min(row[i] for row in rows) for i in (1, 2, 3)]
+    score_width = decimals + 2
 
-    print(f"| {'Model':<{width}} | {'PEX 1':>7} | {'PEX 2':>7} | {'PEX 3':>7} |")
-    print(f"|{'-' * (width + 2)}|--------:|--------:|--------:|")
+    headers = " | ".join(f"PEX {i}".rjust(score_width) for i in (1, 2, 3))
+    print(f"| {'Model':<{width}} | {headers} |")
+    print(f"|{'-' * (width + 2)}|" + ("-" * (score_width + 1) + ":|") * 3)
     for model, *scores in rows:
         cells = []
         for score, minimum in zip(scores, best):
-            cell = f"{score:.5f}"
+            cell = f"{score:.{decimals}f}"
             if sys.stdout.isatty() and score == minimum:
                 cell = f"\033[1m{cell}\033[0m"
             cells.append(cell)
@@ -176,7 +191,13 @@ def main():
     with chdir(ROOT), patch.dict(os.environ, MPLBACKEND="Agg"):
         os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "miller-ota-rmse" / "mpl"))
         os.environ.setdefault("XDG_CACHE_HOME", str(Path(tempfile.gettempdir()) / "miller-ota-rmse"))
-        print_table(collect_results(args.refresh))
+        rmse_rows, mae_rows, regret_rows = collect_results(args.refresh)
+        print("Test RMSE")
+        print_table(rmse_rows)
+        print("\nTest MAE")
+        print_table(mae_rows)
+        print("\nMean layout regret")
+        print_table(regret_rows, decimals=6)
 
 
 if __name__ == "__main__":

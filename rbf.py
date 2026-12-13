@@ -5,6 +5,8 @@ from sklearn import svm
 from sklearn.kernel_ridge import KernelRidge
 from sklearn import preprocessing
 import matplotlib.pyplot as plt
+from selection import regret
+from selection import mean
 # Load data from https://www.openml.org/d/554
 # X, y = fetch_openml('mnist_784', version=1, return_X_y=True, as_frame=False)
 #Scaled data has zero mean and unit variance
@@ -102,6 +104,7 @@ def perform_rbf(X_train, y_train, X_fit, y_fit, X_validation, y_validation, X_te
     print('mse = ', mse)
     print('rmse = ', rmse)
     print('mae = ', mae)
+    print ("regret = ", mean(raw, y_test, predict))
 
     # plt.show()
 
