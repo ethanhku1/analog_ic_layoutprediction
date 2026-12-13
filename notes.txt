@@ -27,3 +27,17 @@ mae is the linear version of mse
 - mae assumes outliers don't dominate the score
 rmse just puts the mse (which squared the original) back into original units
 - a large difference between mae and mse/rmse means outliers make a large impact
+
+the .logspace going from (-3, 3) to (-6, 6) only changes the best_mse in ridge.py, it doesn't change the other numbers
+- therefore, the regularization has small effect, we are very close to least squares.
+- we should look at nonlinear as a result of this
+    also look at nonlinear because analog circuits have nonlinear factors
+
+I want to try rbf kernel to test if nonlinearity will make changes
+- naturally though, the neural network may provide the best results
+
+apparently a two-layer neural network works well as a baseline for tabular data
+- but im thinking we might as well just do a CNN since we have the template for it, and it can preserve the spatial weights
+
+overall, in every model adding the geometry features actually makes the error larger
+- device only is a good prediction
