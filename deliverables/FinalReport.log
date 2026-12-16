@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  16 DEC 2026 00:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  16 DEC 2026 11:58
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -844,62 +844,63 @@ LaTeX Font Info:    Font shape `U/ntxexa/b/n' will be
 (Font)              scaled to size 8.0pt on input line 116.
 LaTeX Font Info:    Font shape `U/ntxexa/b/n' will be
 (Font)              scaled to size 6.1pt on input line 116.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 10.0pt on input line 143.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 7.3pt on input line 143.
+LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
+(Font)              scaled to size 5.5pt on input line 143.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.0pt on input line 147.
 
-Overfull \hbox (4.4764pt too wide) detected at line 142
+Overfull \hbox (4.4764pt too wide) detected at line 163
 [][][][] \U/ntxmia/m/it/10.95 = []\OML/ntxmi/m/it/10.95 ;  [] \U/ntxmia/m/it/10.95 = [] [][] \LMS/ntxsy/m/n/10.95 j[] ^^@ \OML/ntxmi/m/it/10.95 y[]\LMS/ntxsy/m/n/10.95 j\OML/ntxmi/m/it/10.95 ;
  []
 
-[3]
-LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 10.0pt on input line 162.
-LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 7.3pt on input line 162.
-LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
-(Font)              scaled to size 5.5pt on input line 162.
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.0pt on input line 166.
-<regret_family.pdf, id=116, 249.3315pt x 180.675pt>
+[3] [4]
+<regret_family.pdf, id=131, 249.3315pt x 180.675pt>
 File: regret_family.pdf Graphic file (type pdf)
 <use regret_family.pdf>
-Package pdftex.def Info: regret_family.pdf  used on input line 204.
+Package pdftex.def Info: regret_family.pdf  used on input line 225.
 (pdftex.def)             Requested size: 239.21353pt x 173.34401pt.
- [4] [5 <./regret_family.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 223--224
+<regret_splits.pdf, id=134, 249.3315pt x 180.675pt>
+File: regret_splits.pdf Graphic file (type pdf)
+<use regret_splits.pdf>
+Package pdftex.def Info: regret_splits.pdf  used on input line 236.
+(pdftex.def)             Requested size: 239.21353pt x 173.34401pt.
+ [5 <./regret_family.pdf> <./regret_splits.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 281--282
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 225--226
+Underfull \hbox (badness 10000) in paragraph at lines 283--284
 
  []
 
-
-Underfull \hbox (badness 1460) in paragraph at lines 235--236
+[6]
+Underfull \hbox (badness 1460) in paragraph at lines 293--294
 \T1/ntxtlf/m/it/10.95 (+20) ram-e-ter pre-dic-tion us-ing graph neu-ral net-
  []
 
 
-Underfull \hbox (badness 1102) in paragraph at lines 245--246
+Underfull \hbox (badness 1102) in paragraph at lines 303--304
 \T1/ntxtlf/m/it/10.95 (+20) OA-SIS li-brary for the cre-ation and ma-nip-
  []
 
-[leftcolumn badness]: 1000000 on 13.90952pt
-[rightcolumn badness]: 1000000 on 13.90952pt
-[leftcolumn badness]: 1000000 on 13.90952pt
-[rightcolumn badness]: 1000000 on 13.90952pt
 - LAST -
-Extra skip:0.0pt
-Left:387.20013pt/2.26117pt
-Right:377.80014pt/2.37067pt
-Split: 385.80014pt
-Output:385.80014pt
-Pageshrink: 8.0pt
-Pagestretch: 8.0pt
+Extra skip:23.78938pt
+Left:365.80014pt/1.96004pt
+Right:341.60013pt/2.37067pt
+Split: 359.50014pt
+Output:359.50014pt
+Pageshrink: 6.0pt
+Pagestretch: 4.0pt
 @colht:679.33757pt
-FLUSHEND [output]: 385.80014pt
-FLUSHEND [leftcolumn badness]: 34
-FUSHEND [rightcolumn badness]: 6
-[6] (./FinalReport.aux)
+FLUSHEND [output]: 359.50014pt
+FLUSHEND [leftcolumn badness]: 48
+FUSHEND [rightcolumn badness]: 140
+[7] (./FinalReport.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
@@ -908,18 +909,18 @@ Package rerunfilecheck Info: File `FinalReport.out' has not changed.
 (rerunfilecheck)             Checksum: 83E1653E2B20238B1D5558D313DDA596;1595.
  ) 
 Here is how much of TeX's memory you used:
- 18324 strings out of 467525
- 284176 string characters out of 5418982
- 733622 words of memory out of 5000000
- 46764 multiletter control sequences out of 15000+600000
- 708241 words of font info for 223 fonts, out of 8000000 for 9000
+ 18351 strings out of 467525
+ 284705 string characters out of 5418982
+ 733624 words of memory out of 5000000
+ 46779 multiletter control sequences out of 15000+600000
+ 708469 words of font info for 225 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,9n,117p,1183b,515s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,117p,1192b,606s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXBMI.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on FinalReport.pdf (6 pages, 225469 bytes).
+Output written on FinalReport.pdf (7 pages, 241123 bytes).
 PDF statistics:
- 277 PDF objects out of 1000 (max. 8388607)
- 192 compressed objects within 2 object streams
- 52 named destinations out of 1000 (max. 500000)
- 25190 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 315 PDF objects out of 1000 (max. 8388607)
+ 223 compressed objects within 3 object streams
+ 60 named destinations out of 1000 (max. 500000)
+ 25195 words of extra memory for PDF output out of 29859 (max. 10000000)
 

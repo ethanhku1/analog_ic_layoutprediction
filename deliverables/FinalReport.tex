@@ -53,7 +53,7 @@
     \vspace{5pt}
     \begin{minipage}{0.91\textwidth}
     \small
-    Wiring parasitics change how an analog circuit behaves after layout, but simulating every candidate layout is time consuming. We ask whether a machine model can predict parasitic extraction (PEX) scores of a layout and use those predictions to recommend a strong layout for the design engineer to bring-up. Using the OSIRIS dataset (88,393 layouts from five operational transconductance amplifier families), we compare a mean baseline, ridge regression, RBF kernel ridge regression and a neural network with one hidden layer, each with and without 217 geometry features extracted from the GDS layout. All splits hold out entire device configurations. Ridge regression with geometry gives the lowest PEX~3 root mean squared error (0.04915 versus 0.07796 for the baseline, a 37\% reduction) and cuts mean PEX~3 selection regret by 58\% relative to random choice. Most of that gain comes from one family, OTA LPF; excluding it, the regret reduction is 1.2\%. The mean baseline remains best in RMSE for PEX~1 and PEX~2, so accurate score prediction and good layout selection are separate goals.
+    Wiring parasitics change how an analog circuit behaves after layout, but simulating every candidate layout is time consuming. We ask whether a machine learning model can predict parasitic extraction (PEX) scores of a layout and use those predictions to recommend a strong layout for the design engineer to bring up. Using the OSIRIS dataset (88,393 layouts from five operational transconductance amplifier families), we compare a mean baseline, ridge regression, RBF kernel ridge regression and a neural network with one hidden layer, each with and without 217 geometry features extracted from the GDS layout. All splits hold out entire device configurations. Ridge regression with geometry gives the lowest PEX~3 root mean squared error (0.04915 versus 0.07796 for the baseline, a 37\% reduction) and cuts mean PEX~3 selection regret by 58\% relative to random choice. Most of that gain comes from one family, OTA LPF; excluding it, the regret reduction is 1.2\%. The mean baseline remains best in RMSE for PEX~1 and PEX~2, so accurate score prediction and good layout selection are separate goals.
     \end{minipage}\par
     \vspace{10pt}
 }]
@@ -66,7 +66,7 @@ We study a less costly screening step. Given a set of potential layouts for one 
 Our contributions are: (i) a feature pipeline that combines SPICE device parameters with 217 geometric measurements from GDS files; (ii) a comparison of ridge regression, RBF kernel ridge regression and a neural network on five OTA families under a grouped split that prevents leakage across device configurations; and (iii) an analysis showing where the benefit of geometry comes from and where it does not.
 
 \section{Related Work}
-Analog layout automation is still largely manual and iterative. Layout generators such as MAGICAL automate placement and routing from netlists by combining human and machine intelligence~\cite{xu2019magical}, and the Berkeley Analog Generator parameterizes layout generation~\cite{osiris}. Machine learning has been applied to predict layout parasitics directly; ParaGraph uses graph neural networks on schematic graphs to predict net capacitances and device parameters before layout exists~\cite{ren2020paragraph}. These approaches estimate parasitics for a single design. We instead ask how well a model orders \emph{alternative layouts} of the same circuit.
+Analog layout is still largely manual and iterative. Layout generators such as MAGICAL automate placement and routing from netlists by combining human and machine intelligence~\cite{xu2019magical}, and the Berkeley Analog Generator parameterizes layout generation~\cite{osiris}. Machine learning has been applied to predict layout parasitics directly; ParaGraph uses graph neural networks on schematic graphs to predict net capacitances and device parameters before layout exists~\cite{ren2020paragraph}. These approaches estimate parasitics for a single design. We instead ask how well a model orders \emph{alternative layouts} of the same circuit.
 
 The data we use comes from OSIRIS, a pipeline that generates large numbers of layout variants that pass design rule checks and layout versus schematic verification, together with performance metrics measured after layout~\cite{osiris}. The OSIRIS authors pair the dataset with a reinforcement learning baseline for layout optimization; our study instead asks a supervised question, namely how well scores can be predicted and layouts ranked from features.
 
@@ -117,7 +117,7 @@ Let $\mathbf{x}$ be a standardized feature vector of dimension $d$ and $y$ one t
 \begin{equation}
 \hat{\theta}=\left(A^\top A+\lambda D\right)^{-1}A^\top \mathbf{y},
 \end{equation}
-where $D=\mathrm{diag}(0,1,\dots,1)$. Ridge is appropriate because we expect many coefficients, such as device sizes and interconnect statistics, to matter, which argues against a penalty that induces sparsity. We also know that most features, such as summed perimeter and routing distances, typically are correlated, and so there is a large aspect of multicollinearity (thus why we did not use least squares). All parasitics and rounting lengths, and every feature in analog circuit layout, should have an effect on the circuit's performance, so we did not use LASSO, since we did not predict only a subset of all of the features affecting the prediction. We implemented the closed form in NumPy.
+where $D=\mathrm{diag}(0,1,\dots,1)$. Ridge is appropriate because we expect many coefficients, such as device sizes and interconnect statistics, to matter, which argues against a penalty that induces sparsity. We also know that most features, such as summed perimeter and routing distances, typically are correlated, and so there is a large aspect of multicollinearity (thus why we did not use least squares). All parasitics and routing lengths, and every feature in analog circuit layout, should have an effect on the circuit's performance, so we did not use LASSO, since we did not predict only a subset of all of the features affecting the prediction. We implemented the closed form in NumPy.
 
 \paragraph{RBF kernel ridge regression.} With kernel $k(\mathbf{x},\mathbf{x}')=\exp(-\gamma\lVert\mathbf{x}-\mathbf{x}'\rVert^2)$, the predictor is $\hat y(\mathbf{x})=\sum_i b_i\,k(\mathbf{x}_i,\mathbf{x})$ with $\mathbf{b}=(K+\alpha I)^{-1}\mathbf{y}$. Similar layouts have more influence on each other, which allows a nonlinear fit, and thus we implemented the RBF kernel ridge regression to understand the advantage of evaluating with a nonlinear model, before jumping directly to our neural network. We used scikit-learn's \texttt{KernelRidge}~\cite{sklearn}. Layouts with identical inputs (every layout of a circuit when only device inputs are used) make $K$ large and redundant. To save memory we merged identical rows into one point with the mean target and replaced $\alpha I$ by $\alpha\,\mathrm{diag}(1/m_i)$, where $m_i$ is the number of merged rows. This is equivalent to the full problem with every layout weighted equally.
 
@@ -134,6 +134,27 @@ Within the training partition we fit on the first part of the data (the \emph{fi
 \subsection{Experimental Setup}
 All experiments use the grouped split in Table~\ref{tab:data}: 60,460 layouts for training, 10,482 for validation and 17,451 for testing. We trained a separate set of models for each of the five families, then pooled the test predictions. The code uses Python with NumPy~\cite{numpy}, pandas, scikit-learn~\cite{sklearn} and \texttt{gdstk}. The split seeds are 42 and 43 and the neural network seed is 6; the other models are deterministic. A single driver script (\texttt{rmse\_table.py}) runs each saved model on each family without modifying the model files and caches the scores.
 
+\begin{table}[t]
+    \centering
+    \caption{Test MAE over 17,451 layouts from all five families (lower is better). Bold marks the minimum in each column. The mean baseline attains the lowest MAE for PEX~1 and PEX~2, and ridge with geometry attains it for PEX~3.}
+    \label{tab:mae}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        Model & PEX 1 & PEX 2 & PEX 3 \\
+        \midrule
+        Mean baseline & \textbf{0.00102} & \textbf{0.00532} & 0.06031 \\
+        Ridge & 0.00132 & 0.04142 & 0.05501 \\
+        Ridge + geometry & 0.00236 & 0.01679 & \textbf{0.03631} \\
+        RBF kernel ridge & 0.00112 & 0.03477 & 0.04617 \\
+        RBF + geometry & 0.00180 & 0.02392 & 0.05273 \\
+        Neural network & 0.00380 & 0.05369 & 0.15593 \\
+        Network + geometry & 0.00233 & 0.01303 & 0.09248 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
 \subsection{Performance Metrics}
 \paragraph{Prediction error.} For $N$ test layouts with true scores $y_n$ and predictions $\hat y_n$, we report
 \begin{equation}
@@ -142,7 +163,7 @@ All experiments use the grouped split in Table~\ref{tab:data}: 60,460 layouts fo
 \end{equation}
 in the units of the score. RMSE weights large misses more; a large gap between RMSE and MAE indicates that a small number of large errors dominates. Errors are pooled over all 17,451 test layouts.
 
-\paragraph{Selection regret.} Prediction error does not measure whether the model orders layouts correctly. For a test circuit instance $c$ with layout set $V_c$, let $\hat v_c=\arg\min_{v\in V_c}\hat y_v$ be the layout the model picks. The regret is the gap between the picked layout and the best available one:
+\paragraph{Selection regret.} Prediction error does not measure whether the model orders layouts correctly. For a test circuit instance $c$ with layout set $V_c$, let $\hat v_c=\arg\min_{v\in V_c}\hat y_v$ be the layout the model picks. The regret is the gap between the model-picked layout and the best available one:
 \begin{equation}
 R_c=y_{\hat v_c}-\min_{v\in V_c}y_v .
 \end{equation}
@@ -176,7 +197,7 @@ These two families of metrics answer different questions. RMSE and MAE assess ca
 
 \paragraph{Prediction error.} Table~\ref{tab:rmse} shows that no single model is best for every target. The mean baseline has the lowest RMSE for PEX~1 and PEX~2: the PEX~1 scores are tiny and nearly constant, and none of the learned models improves on the pooled mean. For PEX~3, which covers the highest frequencies, ridge with geometry reduces RMSE from 0.07796 to 0.04915 (37\%) and MAE from 0.06031 to 0.03631 (40\%). The agreement of the two metrics indicates that the improvement is not driven by a few large errors. Adding geometry to ridge lowers PEX~2 RMSE from 0.06244 to 0.02350 and PEX~3 RMSE from 0.07176 to 0.04915, but raises PEX~1 RMSE from 0.00292 to 0.00586. The nonlinear models did not consistently beat the linear one. The neural network is the worst model for PEX~3 (0.22009 without geometry), which we attribute to the small search over epochs and learning rates and to the lack of early stopping rather than to a limit of the model class; we did not test this explanation.
 
-\paragraph{Why PEX 3 benefits.} The high frequency band responds most to small signal parasitic capacitances, because the impedance of a capacitor $1/(j\omega C)$ falls with frequency. These capacitances depend on layout, so geometry carries information that device sizes cannot. This is consistent with our results, since PEX~3 is the score that improves most across our experiments.
+\paragraph{Why PEX 3 benefits.} The high frequency band responds most to small signal parasitic capacitances~\cite{thalia2025hf}, because the impedance of a capacitor $1/(j\omega C)$ falls with frequency. These capacitances depend on layout, so geometry carries information that device sizes cannot. This is consistent with our results, since PEX~3 is the score that improves most across our experiments.
 
 \paragraph{Selection regret.} Device inputs alone cannot separate layouts of one circuit, so the models that use only these inputs behave like random selection. With geometry, ridge reduces mean PEX~3 regret from 0.03764 (random) to 0.01573, a 58.2\% reduction. For PEX~2 it reduces regret from 0.00677 to 0.00125 (82\%) even though its PEX~2 RMSE is worse than the baseline's: the model has a bias across circuits but still orders the layouts within each circuit. For PEX~1, ridge with geometry \emph{increases} regret from 0.000201 (random) to 0.000498, so the target must be chosen before ranking candidates. As an example, for Miller OTA 1906 (101 layouts), the model selected variant~96 with true PEX~3 of 0.23300, the seventh best, against a best of 0.21754 (regret 0.01546); random choice has an expected regret of 0.03906 for this circuit.
 
@@ -206,11 +227,48 @@ These two families of metrics answer different questions. RMSE and MAE assess ca
     \label{fig:family}
 \end{figure}
 
-\paragraph{One family drives the average.} Table~\ref{tab:family} and Figure~\ref{fig:family} break the PEX~3 result down by family. OTA LPF contributes 72 of the 174 test circuits, all with the same device configuration, and starts from a high random regret (0.07450), so its 70.8\% gain dominates the pooled mean. Across the remaining 102 circuits, random regret is 0.011629 and ridge with geometry gives 0.011486, a 1.2\% reduction. For OTA FF ridge is 5.7\% worse than random. The five transistor OTA improves by 69.4\%, but from a very small base (0.00256). The aggregate result therefore reflects a small number of families rather than every circuit type.
+\paragraph{Generalizability.} Table~\ref{tab:family} and Figure~\ref{fig:family} break the PEX~3 result down by family. OTA LPF contributes 72 of the 174 test circuits, all with the same device configuration, and starts from a high random regret (0.07450), so its 70.8\% gain dominates the pooled mean. Across the remaining 102 circuits, random regret is 0.011629 and ridge with geometry gives 0.011486, a 1.2\% reduction. For OTA FF ridge is 5.7\% worse than random. The five transistor OTA improves by 69.4\%, but from a very small base (0.00256). The aggregate result therefore reflects a small number of families rather than every circuit type.
 
-\paragraph{Sensitivity to the split.} To check that the result does not depend on one partition, we repeated the experiment with nine alternative ratios (40\%, 50\% or 60\% for training and 20\%, 25\% or 30\% for testing, with the rest for validation). All alternatives keep the original 174 test circuits out of fitting and validation so that the test mix is fixed. Ridge with geometry achieved the largest PEX~3 regret reduction in all ten splits, ranging from 57.6\% to 61.6\% (58.5\% for 50/25/25). The splits overlap, so this is a sensitivity check and not ten independent replications. At 40\% training, two nearly constant PMOS features in the five transistor family (varying by about $10^{-15}\,\mu$m) were amplified by standardization and caused numerical failures. After setting these values to zero, we reran all geometry models.
+\paragraph{Data split verification.} To check that the result does not depend on one partition, we repeated the experiment with nine alternative ratios (40\%, 50\% or 60\% for training and 20\%, 25\% or 30\% for testing, with the rest for validation). All alternatives keep the original 174 test circuits out of fitting and validation so that the test mix is fixed. Ridge with geometry achieved the largest PEX~3 regret reduction in all ten splits, ranging from 57.6\% to 61.6\% (58.5\% for 50/25/25). The splits overlap, so this is a sensitivity check and not ten independent replications. At 40\% training, two nearly constant PMOS features in the five transistor family (varying by about $10^{-15}\,\mu$m) were amplified by standardization and caused numerical failures. After setting these values to zero, we reran all geometry models.
 
-\paragraph{Limitations.} (i) The OTA LPF result rests on six device configurations, so its generalization to new configurations is uncertain. We used the supplied LPF scores, but a direct comparison of the simulated responses did not reproduce them in our spot checks on four circuits, so the labeling for that family needs verification. (ii) We tuned each model once and used a single random seed for the neural network, so the comparison involving the neural network is weak. (iii) We did not measure the time saved by screening. (iv) Each family uses its own feature columns, so the models cannot be transferred across families.
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\columnwidth]{regret_splits.pdf}
+    \caption{Reduction in mean PEX~3 regret for ridge with geometry relative to random choice on the same 174 test circuits. Labels give target training, validation and test percentages by device configuration. Blue marks the original split. We see similar performance across different splits. We did not change to the other splits to prevent data leakage and selection bias, which would've incorrectly influenced the test data with human input.}
+    \label{fig:splits}
+\end{figure}
+
+\paragraph{Comparison with Prior Work.} Chu et al.~\cite{chu2026l2p} report pairwise accuracy for ranking OSIRIS layouts by closed-loop gain within a circuit family. For each test circuit, we compute the fraction of layout pairs that ridge with geometry orders correctly by PEX~3. We exclude pairs with equal true scores, give half credit for predictions within $10^{-9}$ of each other and weight all 174 test circuits equally.
+
+\begin{table}[!ht]
+    \centering
+    \caption{PEX~3 results for ridge with geometry. Random ranking gives 50\% accuracy in expectation. Regret reductions are relative to random choice (Table~\ref{tab:family}).}
+    \label{tab:pairwise}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+        \toprule
+        & Test & Pairwise & Regret \\
+        Family & circuits & accuracy & reduction \\
+        \midrule
+        OTA LPF & 72 & 68.2\% & 70.8\% \\
+        Five Transistor OTA & 21 & 50.9\% & 69.4\% \\
+        Miller OTA & 23 & 50.1\% & 4.8\% \\
+        Ahuja OTA & 23 & 51.7\% & 3.7\% \\
+        OTA FF & 35 & 52.2\% & $-$5.7\% \\
+        \midrule
+        Overall & 174 & 58.3\% & 58.2\% \\
+        \bottomrule
+    \end{tabular*}
+\end{table}
+
+Mean pairwise accuracy was 58.3\% (Table~\ref{tab:pairwise}). For the five transistor OTA, accuracy was near chance (50.9\%), yet mean regret fell by 69.4\%. Misordering two lower-ranked layouts hurts accuracy even when the top pick stays the same.
+
+Chiari et al.~\cite{osiris} varied finger counts and placement using reinforcement learning. They obtained lower PEX scores than random search for OTA LPF and OTA FF. Selecting from fixed layouts, ridge with geometry cut PEX~3 regret for OTA LPF but raised it for OTA FF.
+
+Liu et al.~\cite{liu2020placement} trained a 3D convolutional network to distinguish OTA placements in the best and worst quartiles of absolute input-referred offset. Separate subcircuit images and coordinate channels raised test accuracy from 78.32\% to 93.83\%. For ridge, adding geometry to device features lowered PEX~3 RMSE by 31.5\%, from 0.07176 to 0.04915 (Table~\ref{tab:rmse}).
+
+\paragraph{Limitations.} (i) The OTA LPF result rests on six device configurations, so its generalization to new configurations is uncertain. We used the supplied LPF scores, but a direct comparison of the simulated responses did not reproduce them in our spot checks on four circuits, so the labeling for that family needs verification. (ii) We tuned each model once and used a single random seed for the neural network, so the comparison involving the neural network is weak. (iii) We did not measure the time saved by screening. (iv) Each family uses its own feature columns, so the models cannot be transferred across families until their data is processed by the importer script.
 
 \section{Conclusions}
 We tested whether a model can use layout geometry to choose among alternative analog layouts. Ridge regression with 217 geometry features gave the best PEX~3 prediction (37\% lower RMSE than the mean baseline) and the lowest PEX~3 selection regret (58\% below random). Geometry also helped PEX~2 selection (82\% lower regret) despite a larger RMSE than the baseline, which shows that error and selection quality should be measured separately. The simple models were strong: the nonlinear RBF and neural network models did not improve on ridge in selection, and the neural network performed poorly on PEX~3.
@@ -220,11 +278,11 @@ The main weakness is the narrowness of the gain. Most of the PEX~3 improvement c
 Future work should (1) verify the LPF labels and add more independent device configurations; (2) measure how often a model's top five picks contain the true best layout and how much simulation time that saves; (3) use cross validation over groups to reduce dependence on one split; and (4) try richer inputs, such as graph representations of the layout, and more carefully tuned neural networks.
 
 \section*{Contributions by Group Members}
-\quad Ethan Ku: Dataset importer and GDS feature extraction scripts, ridge regression model implementation (1) for only device model information, and 2) for both device model and geometry information), RBF kernel nonlinear model implementation, neural network model implementation, convolutional neural network implemented (but decided was not suitable for tabular data), selection regret analysis script, graph creation\\
+\quad Ethan Ku: Dataset importer and GDS feature extraction scripts; ridge regression model implementation, tuning, and evaluation (1) for only device model information, and 2) for both device model and geometry information); RBF kernel nonlinear model implementation, tuning, and evaluation; neural network model implementation, tuning, and evaluation; convolutional neural network implemented (but decided was not suitable for tabular data); selection regret analysis script written and ran; figure creation of Figure 2 and Table 5; revisions of final report across all sections.\\
 
-Raghav Ramkumar: Writing of the project final report; creation, editing, and graph generation.\\
+Raghav Ramkumar: Writing of the project final report; creation, revisions, and graph generation.\\
 
-Both members: Project idea derivation, research, presentation preparation, planning, and delivery.
+Both members: Project ideation; pre-proposal research; presentation preparation; planning; and delivery.
 
 \begin{thebibliography}{99}
     \bibitem{osiris}
@@ -243,6 +301,12 @@ Both members: Project idea derivation, research, presentation preparation, plann
     C.~R.~Harris et al., \emph{Array programming with NumPy}, Nature, 585:357--362, 2020.
     \bibitem{gdstk}
     L.~Heitzmann Gabrielli, \emph{gdstk: GDSII and OASIS library for the creation and manipulation of vector geometry}, software, 2020, github.com/heitzmann/gdstk.
+    \bibitem{chu2026l2p}
+    M.~Chu, X.~Jiang, R.~Qi, J.~Luo, Q.~Cheng and M.~Saligane, \emph{From layout to physics: Physics-grounded modeling for label-efficient analog layout automation}, \href{https://arxiv.org/abs/2611.38565}{arXiv preprint arXiv:2611.38565}, 2026.
+    \bibitem{liu2020placement}
+    M.~Liu, K.~Zhu, J.~Gu, L.~Shen, X.~Tang, N.~Sun and D.~Z.~Pan, \emph{\href{https://doi.org/10.23919/DATE48585.2020.9116330}{Towards decrypting the art of analog layout: Placement quality prediction via transfer learning}}, Design, Automation and Test in Europe Conference (DATE), pp.~496--501, 2020.
+    \bibitem{thalia2025hf}
+    Thalia Design Automation, \emph{\href{https://thalia-da.com/why-high-frequency-design-makes-analog-ic-migration-so-challenging/}{Why high frequency design makes analog IC migration so challenging}}, September 2025.
 \end{thebibliography}
 
 \end{document}

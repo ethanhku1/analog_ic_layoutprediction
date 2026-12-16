@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1797400075.19658 "/Users/ethanku/Library/eecs453/analog_ic_layoutprediction/deliverables/FinalReport.tex" "FinalReport.pdf" "FinalReport" 1797400075.87277 0
-  "/Users/ethanku/Library/eecs453/analog_ic_layoutprediction/deliverables/FinalReport.tex" 1797400075.03955 27704 031d3a9029d93a3c14e1db1b7fb8ac0c ""
+["pdflatex"] 1797440322.49647 "/Users/ethanku/Library/eecs453/analog_ic_layoutprediction/deliverables/FinalReport.tex" "FinalReport.pdf" "FinalReport" 1797440323.14772 0
+  "/Users/ethanku/Library/eecs453/analog_ic_layoutprediction/deliverables/FinalReport.tex" 1797440322.01296 32417 940071a8d21339d8473ae531a26e79d6 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf-pc.enc" 1698694482 3136 bbe665bd0bb471a2da1e8fd326cff9fa ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
@@ -160,10 +160,11 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1783749008 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "FinalReport.aux" 1797400075.79379 6182 070fbf7f0b730f2fb71cdd926b527e3c "pdflatex"
-  "FinalReport.out" 1797400075.79446 1595 83e1653e2b20238b1d5558d313dda596 "pdflatex"
-  "FinalReport.tex" 1797400075.03955 27704 031d3a9029d93a3c14e1db1b7fb8ac0c ""
+  "FinalReport.aux" 1797440323.07381 8592 1ef788143597c9148781090f4ddbe3d5 "pdflatex"
+  "FinalReport.out" 1797440323.07462 1595 83e1653e2b20238b1d5558d313dda596 "pdflatex"
+  "FinalReport.tex" 1797440322.01296 32417 940071a8d21339d8473ae531a26e79d6 ""
   "regret_family.pdf" 1797397353.8002 20457 a7152b93c6dd10967559119c63c2932d ""
+  "regret_splits.pdf" 1797437912.12465 11147 fe691547c13f652d05746e71d55d5346 ""
   (generated)
   "FinalReport.aux"
   "FinalReport.log"
