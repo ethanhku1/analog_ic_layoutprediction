@@ -13,43 +13,46 @@
 \@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{section.2}\protected@file@percent }
 \citation{osiris}
 \citation{gdstk}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Dataset after exclusions. The test column counts layouts; circuits and groups cover all splits. OTA LPF has few distinct configurations.}}{2}{table.caption.2}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:data}{{1}{2}{Dataset after exclusions. The test column counts layouts; circuits and groups cover all splits. OTA LPF has few distinct configurations}{table.caption.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{2}{section.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {A}Dataset and Preprocessing}{2}{subsection.3.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Grouped split.}{2}{paragraph*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Scaling.}{2}{paragraph*.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Dataset after exclusions. The test column counts layouts; circuits and groups cover all splits. OTA LPF has few distinct configurations.}}{2}{table.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:data}{{1}{2}{Dataset after exclusions. The test column counts layouts; circuits and groups cover all splits. OTA LPF has few distinct configurations}{table.caption.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {B}Feature Selection}{2}{subsection.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Targets.}{2}{paragraph*.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Device features.}{2}{paragraph*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Geometry features.}{2}{paragraph*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}Models}{2}{subsection.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Mean baseline.}{2}{paragraph*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Ridge regression.}{2}{paragraph*.8}\protected@file@percent }
 \citation{sklearn}
 \citation{numpy}
 \citation{sklearn}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Models}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mean baseline.}{3}{paragraph*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ridge regression.}{3}{paragraph*.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{RBF kernel ridge regression.}{3}{paragraph*.9}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Neural network.}{3}{paragraph*.10}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {D}Model Selection}{3}{subsection.3.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Evaluation}{3}{section.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {A}Experimental Setup}{3}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}Performance Metrics}{3}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Prediction error.}{3}{paragraph*.11}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Selection regret.}{3}{paragraph*.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}Results and Discussion}{3}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:results}{{C}{3}{Results and Discussion}{subsection.4.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{Prediction error.}{3}{paragraph*.14}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Test RMSE over 17,451 layouts from all five families (lower is better). Bold marks the minimum in each column. The mean baseline attains the lowest RMSE for PEX~1 and PEX~2, and ridge with geometry attains it for PEX~3.}}{4}{table.caption.13}\protected@file@percent }
 \newlabel{tab:rmse}{{2}{4}{Test RMSE over 17,451 layouts from all five families (lower is better). Bold marks the minimum in each column. The mean baseline attains the lowest RMSE for PEX~1 and PEX~2, and ridge with geometry attains it for PEX~3}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Performance Metrics}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Prediction error.}{4}{paragraph*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Selection regret.}{4}{paragraph*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Results and Discussion}{4}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:results}{{C}{4}{Results and Discussion}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Prediction error.}{4}{paragraph*.14}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Why PEX 3 benefits.}{4}{paragraph*.15}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Selection regret.}{4}{paragraph*.16}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Mean PEX~3 regret by family for random choice and ridge with geometry (lower is better). Reduction is $1-R_{\mathrm  {ridge}}/R_{\mathrm  {rand}}$; a negative value means ridge chose worse layouts than random.}}{4}{table.caption.17}\protected@file@percent }
-\newlabel{tab:family}{{3}{4}{Mean PEX~3 regret by family for random choice and ridge with geometry (lower is better). Reduction is $1-R_{\mathrm {ridge}}/R_{\mathrm {rand}}$; a negative value means ridge chose worse layouts than random}{table.caption.17}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Mean PEX~3 regret by family on a log scale, with the percentage reduction of ridge with geometry relative to random choice. Large gains appear only for OTA LPF and the five transistor OTA; the other families change little.}}{4}{figure.caption.18}\protected@file@percent }
-\newlabel{fig:family}{{1}{4}{Mean PEX~3 regret by family on a log scale, with the percentage reduction of ridge with geometry relative to random choice. Large gains appear only for OTA LPF and the five transistor OTA; the other families change little}{figure.caption.18}{}}
 \@writefile{toc}{\contentsline {paragraph}{One family drives the average.}{4}{paragraph*.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Mean PEX~3 regret by family for random choice and ridge with geometry (lower is better). Reduction is $1-R_{\mathrm  {ridge}}/R_{\mathrm  {rand}}$; a negative value means ridge chose worse layouts than random.}}{5}{table.caption.17}\protected@file@percent }
+\newlabel{tab:family}{{3}{5}{Mean PEX~3 regret by family for random choice and ridge with geometry (lower is better). Reduction is $1-R_{\mathrm {ridge}}/R_{\mathrm {rand}}$; a negative value means ridge chose worse layouts than random}{table.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Mean PEX~3 regret by family on a log scale, with the percentage reduction of ridge with geometry relative to random choice. Large gains appear only for OTA LPF and the five transistor OTA; the other families change little.}}{5}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:family}{{1}{5}{Mean PEX~3 regret by family on a log scale, with the percentage reduction of ridge with geometry relative to random choice. Large gains appear only for OTA LPF and the five transistor OTA; the other families change little}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sensitivity to the split.}{5}{paragraph*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limitations.}{5}{paragraph*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusions}{5}{section.5}\protected@file@percent }
 \bibcite{osiris}{1}
 \bibcite{xu2019magical}{2}
 \bibcite{ren2020paragraph}{3}
@@ -57,8 +60,5 @@
 \bibcite{saunders1998ridge}{5}
 \bibcite{sklearn}{6}
 \bibcite{numpy}{7}
-\@writefile{toc}{\contentsline {paragraph}{Sensitivity to the split.}{5}{paragraph*.20}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Limitations.}{5}{paragraph*.21}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusions}{5}{section.5}\protected@file@percent }
 \bibcite{gdstk}{8}
 \gdef \@abspage@last{6}
